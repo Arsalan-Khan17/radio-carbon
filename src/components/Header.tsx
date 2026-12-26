@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import { links } from '../lib/site';
 import { GitHubIcon, Logo } from './Logo';
+import { packageVersion } from 'virtual:runtime';
 import { ThemeToggle } from './ThemeToggle';
 
 const navClass = 'rounded px-2.5 py-1.5 text-sm text-fg-2 hover:text-fg aria-[current=page]:text-fg';
@@ -15,7 +16,16 @@ export function Header({ onSearch, onMenu }: { onSearch: () => void; onMenu: () 
   return (
     <header className="sticky top-0 z-30 border-b bg-bg">
       <div className="mx-auto flex h-15 max-w-[90rem] items-center gap-1 px-4 sm:px-6">
-        <Link to="/" className="mr-3 rounded lg:mr-6"><Logo /></Link>
+        <Link to="/" className="rounded"><Logo /></Link>
+        <a
+          href={`${links.github}/releases/tag/v${packageVersion}`}
+          target="_blank"
+          rel="noreferrer"
+          title={`Release notes for radiocarbon ${packageVersion}`}
+          className="ml-2 mr-3 hidden rounded-full border px-2 py-0.5 font-mono text-[11px] text-fg-2 hover:border-line-strong hover:text-fg sm:inline-block lg:mr-6"
+        >
+          v{packageVersion}
+        </a>
         <nav aria-label="Main" className="hidden items-center md:flex">
           <NavLink to="/docs" className={navClass}>Documentation</NavLink>
           <NavLink to="/api" className={navClass}>API Reference</NavLink>

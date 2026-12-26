@@ -33,7 +33,7 @@ Use one entry point throughout an application.
 
 ## Bundle size
 
-These are the project’s [own measurements](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md) for 1.0.0-rc.1, minified with esbuild and compressed with gzip. The changelog says the library code has not changed since.
+These are the project’s [own measurements](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md) for 1.0.0, minified with esbuild and compressed with gzip.
 
 | Import | Size |
 |---|---|
