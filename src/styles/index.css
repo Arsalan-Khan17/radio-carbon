@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk/index.css';
+@import '@fontsource/commit-mono/400.css';
+@import '@fontsource/commit-mono/600.css';
+
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+:root {
+  color-scheme: dark;
+  --bg: #161715;
+  --surface: #1c1d1b;
+  --raised: #242622;
+  --line: #2e302b;
+  --line-strong: #474a42;
+  --fg: #eeebe3;
+  --fg-2: #b3b1a7;
+  --fg-3: #8f8e84;
+  --accent: #c2dc55;
+  --accent-ink: #171a08;
+  --accent-wash: #c2dc5517;
+  --danger: #f2937f;
+  --danger-wash: #f2937f12;
+  --warn: #e6b95c;
+  --t-key: #d9a86c;
+  --t-str: #b9cf7c;
+  --t-num: #e59a7b;
+  --t-fn: #eeebe3;
+  --t-type: #8fc1b5;
+  --t-com: #8b8a80;
+  --t-pun: #97958b;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #fcfcfb;
+  --surface: #f4f5f2;
+  --raised: #eaebe6;
+  --line: #dfe0da;
+  --line-strong: #b4b7ab;
+  --fg: #1d1f1a;
+  --fg-2: #51544b;
+  --fg-3: #686b61;
+  --accent: #526b08;
+  --accent-ink: #ffffff;
+  --accent-wash: #526b0812;
+  --danger: #a93220;
+  --danger-wash: #a932200d;
+  --warn: #805500;
+  --t-key: #8a4b08;
+  --t-str: #4a6510;
+  --t-num: #a63d1c;
+  --t-fn: #1d1f1a;
+  --t-type: #1b6a5b;
+  --t-com: #6a6c62;
+  --t-pun: #62655b;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-wash: var(--accent-wash);
+  --color-danger: var(--danger);
+  --color-danger-wash: var(--danger-wash);
+  --color-warn: var(--warn);
+  --font-sans: 'Hanken Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+  ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+  dialog { color: inherit; }
+}
+
+@layer components {
+  /* Prose produced from content/*.md */
+  .prose { color: var(--fg-2); font-size: 1rem; line-height: 1.7; }
+  .prose > * + * { margin-top: 1rem; }
+  .prose strong { color: var(--fg); font-weight: 600; }
+  .prose a { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+  .prose a:hover { text-decoration-thickness: 2px; }
+  .prose ul { list-style: none; }
+  .prose li { position: relative; padding-left: 1.25rem; }
+  .prose ul > li::before { content: ''; position: absolute; left: 0.1rem; top: 0.8em; width: 0.5rem; height: 1px; background: var(--fg-3); }
+  .prose ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose ol > li { padding-left: 0.25rem; }
+  .prose li + li { margin-top: 0.4rem; }
+  .prose code, .code-inline { font-family: var(--font-mono); font-size: 0.86em; color: var(--fg); background: var(--raised); padding: 0.12em 0.36em; border-radius: 3px; overflow-wrap: anywhere; }
+  .prose a code { background: none; padding: 0; }
+  .prose blockquote { border-left: 2px solid var(--accent); padding: 0.1rem 0 0.1rem 1rem; color: var(--fg); }
+  .prose .table-wrap { overflow-x: auto; }
+  .prose table { width: 100%; border-collapse: collapse; font-size: 0.9rem; line-height: 1.55; }
+  .prose th { text-align: left; font-weight: 600; color: var(--fg); padding: 0.5rem 1rem 0.5rem 0; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+  .prose td { padding: 0.55rem 1rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose td:first-child code { white-space: nowrap; }
+  .prose td code { overflow-wrap: normal; }
+
+  .code { font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; tab-size: 2; font-variant-ligatures: none; }
+  .t-key { color: var(--t-key); }
+  .t-str { color: var(--t-str); }
+  .t-num { color: var(--t-num); }
+  .t-fn { color: var(--t-fn); font-weight: 600; }
+  .t-type { color: var(--t-type); }
+  .t-com { color: var(--t-com); }
+  .t-pun { color: var(--t-pun); }
+
+  /* The textarea sits exactly on top of the highlighted code; only its caret is visible. */
+  .editor { position: relative; min-width: 100%; width: max-content; }
+  .editor pre, .editor textarea { padding: 1rem 1.125rem; white-space: pre; }
+  .editor textarea { position: absolute; inset: 0; width: 100%; height: 100%; resize: none; overflow: hidden; background: transparent; color: transparent; caret-color: var(--fg); outline: none; border: 0; }
+  .editor textarea::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); color: transparent; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .output-in { animation: output-in 140ms ease-out; }
+  @keyframes output-in { from { opacity: 0; transform: translateY(-3px); } }
+  .spin { animation: spin 800ms linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+}
