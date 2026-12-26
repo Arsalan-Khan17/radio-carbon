@@ -10,10 +10,9 @@ import ts from 'typescript';
 import { docs as extraDocs } from './api-docs.mjs';
 
 const dist = resolve('node_modules/radiocarbon/dist').replaceAll('\\', '/');
-const program = ts.createProgram([`${dist}/index.d.ts`, `${dist}/testing.d.ts`, `${dist}/generated/magic.d.ts`], {
+const program = ts.createProgram([`${dist}/index.d.ts`, `${dist}/testing.d.ts`], {
   target: ts.ScriptTarget.ES2023, module: ts.ModuleKind.ESNext, moduleResolution: ts.ModuleResolutionKind.Bundler, skipLibCheck: true, strict: true,
 });
-// generated/magic.d.ts is added by hand: radiocarbon 1.0.0-rc.3 ships it but no other declaration references it.
 const checker = program.getTypeChecker();
 const exportsOf = (file) => checker.getExportsOfModule(checker.getSymbolAtLocation(program.getSourceFile(`${dist}/${file}`)));
 const resolved = (s) => (s.flags & ts.SymbolFlags.Alias ? checker.getAliasedSymbol(s) : s);

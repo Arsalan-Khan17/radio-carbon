@@ -1,6 +1,6 @@
 ---
 title: TypeScript
-description: Types ship with the package. This page covers the ones you will name yourself, and a gap in 1.0.0-rc.3.
+description: Types ship with the package. This page covers the ones you will name yourself.
 group: Advanced
 ---
 Declarations are included for ES modules and CommonJS. There is nothing else to install.
@@ -41,21 +41,9 @@ console.log(nightsBetween(new Date(2026, 5, 15), '2026-06-20'));
 
 Without an annotation, `const d = Carbon.parse(…)` is inferred as `CarbonBase`. Annotate it as `Carbon` when you want the narrower name.
 
-## Missing declarations in 1.0.0-rc.3
+## Per-unit methods
 
-The per-unit methods work at run time, but version 1.0.0-rc.3 does not connect their declaration file to the package’s entry point. TypeScript therefore reports an error such as:
-
-```text
-Property 'addMonthNoOverflow' does not exist on type 'CarbonBase'.
-```
-
-It affects 530 generated methods, among them `addMonthNoOverflow()`, `addWeekdays()`, `isMonday()`, `isSameDay()`, `floorMinutes()` and `daysUntil()`. They are listed under [per-unit methods](/api/carbon#per-unit-methods). The file itself is in the package, so one reference fixes it. Add this declaration file to your project and adjust the path to `node_modules`:
-
-```ts title="src/radiocarbon.d.ts"
-/// <reference path="../node_modules/radiocarbon/dist/generated/magic.d.ts" />
-```
-
-JavaScript projects are not affected.
+The 530 generated methods, such as `addMonthNoOverflow()`, `addWeekdays()`, `isMonday()`, `isSameDay()`, `floorMinutes()` and `daysUntil()`, are fully typed. They are listed under [per-unit methods](/api/carbon#per-unit-methods). (In the release candidates 1.0.0-rc.1 to rc.3 their declarations were not connected to the entry point; upgrade to 1.0.0 if TypeScript reports `Property 'addMonthNoOverflow' does not exist`.)
 
 ## Typing macros
 

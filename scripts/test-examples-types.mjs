@@ -5,10 +5,7 @@ import ts from 'typescript';
 const dir = 'test-results/types';
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
-// The per-unit methods need this reference in 1.0.0-rc.3; see content/docs/24-typescript.md.
-writeFileSync(`${dir}/radiocarbon.d.ts`, '/// <reference path="../../node_modules/radiocarbon/dist/generated/magic.d.ts" />\n');
-
-const files = [`${dir}/radiocarbon.d.ts`];
+const files = [];
 for (const f of ['home.md', ...readdirSync('content/docs').map((n) => `docs/${n}`)]) {
   let n = 0;
   for (const m of readFileSync(`content/${f}`, 'utf8').replaceAll('\r\n', '\n').matchAll(/^```ts run[^\n]*\n([\s\S]*?)^```$/gm)) {
@@ -23,4 +20,4 @@ if (diagnostics.length) {
   console.error(ts.formatDiagnostics(diagnostics, { getCanonicalFileName: (x) => x, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n' }));
   process.exit(1);
 }
-console.log(`Types: ${files.length - 1} examples compile`);
+console.log(`Types: ${files.length} examples compile`);

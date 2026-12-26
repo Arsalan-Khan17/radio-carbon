@@ -9,12 +9,6 @@ npm install radiocarbon
 
 The package needs Node.js 22 or later, or a current browser. Its one runtime dependency is `temporal-polyfill`, used when the runtime has no usable native Temporal.
 
-While 1.0.0 is in the release candidate stage, the `next` tag also points at the newest candidate:
-
-```sh
-npm install radiocarbon@next
-```
-
 ## Importing
 
 The package ships ES modules and CommonJS, with type declarations for both.

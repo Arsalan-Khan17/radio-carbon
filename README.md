@@ -36,7 +36,7 @@ Each run uses a new Web Worker inside an iframe with `sandbox="allow-scripts"` a
 
 ## Updating radiocarbon
 
-Install the new version with `npm install --save-exact radiocarbon@<version>`, then build and test. `content/docs/24-typescript.md`, `scripts/gen-api.mjs` and `scripts/test-examples-types.mjs` work around `dist/generated/magic.d.ts` not being referenced in 1.0.0-rc.3. Remove that once a release fixes it.
+Install the new version with `npm install --save-exact radiocarbon@<version>`, then build and test.
 
 ## Deployment
 

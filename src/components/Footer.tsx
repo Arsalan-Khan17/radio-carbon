@@ -15,7 +15,7 @@ export function Footer() {
         <div>
           <Logo />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg-3">
-            A port of PHP Carbon by Brian Nesbitt, kylekatarnls and contributors. Radiocarbon is an independent project, not affiliated with Carbon or Laravel.
+            A port of <a href="https://github.com/CarbonPHP/carbon" className="underline decoration-accent underline-offset-4 hover:text-fg">PHP Carbon</a> by <a href="https://github.com/briannesbitt" className="underline decoration-accent underline-offset-4 hover:text-fg">Brian Nesbitt</a>, <a href="https://github.com/kylekatarnls" className="underline decoration-accent underline-offset-4 hover:text-fg">kylekatarnls</a> and contributors. Radiocarbon is an independent project, not affiliated with Carbon or Laravel.
           </p>
         </div>
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
