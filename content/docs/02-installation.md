@@ -28,6 +28,8 @@ console.log(Carbon.now().toDateTimeString());
 console.log('Temporal engine:', engineName());
 ```
 
+`require()` works in Jest and on every Node.js 22 release from version 1.1.0.
+
 ## Entry points
 
 | Import | Contents |

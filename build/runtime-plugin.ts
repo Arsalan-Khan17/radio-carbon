@@ -5,12 +5,25 @@
  */
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import type { Plugin } from 'vite';
 
 const VIRTUAL = 'virtual:runtime';
 const pkgDir = resolve('node_modules/radiocarbon');
+
+/**
+ * Import path under `radiocarbon/` → its file, from the package's own exports. Locales with the same
+ * text share a file, so an id such as en_US may be stored under another name.
+ */
+function moduleFiles(): Map<string, string> {
+  const { exports } = JSON.parse(readFileSync(join(pkgDir, 'package.json'), 'utf8')) as { exports: Record<string, { default: string }> };
+  const files = new Map([['data/tz', join(pkgDir, exports['./data/tz']!.default)]]);
+  for (const f of readdirSync(join(pkgDir, 'dist/locales'))) if (f.endsWith('.js')) files.set(`locales/${f.slice(0, -3)}`, join(pkgDir, 'dist/locales', f));
+  for (const [key, target] of Object.entries(exports))
+    if (key.startsWith('./locales/') && !key.includes('*')) files.set(key.slice(2), join(pkgDir, target.default));
+  return files;
+}
 
 async function bundleRunner(): Promise<string> {
   const result = await build({
@@ -61,10 +74,8 @@ export function runtimePlugin(): Plugin {
     generateBundle() {
       if (isSsr) return;
       this.emitFile({ type: 'asset', fileName: runnerFile, source: code });
-      const emit = (file: string) =>
-        this.emitFile({ type: 'asset', fileName: `${modulesDir}/${file}`, source: readFileSync(join(pkgDir, 'dist', file)) });
-      for (const f of readdirSync(join(pkgDir, 'dist/locales'))) if (f.endsWith('.js')) emit(`locales/${f}`);
-      emit('data/tz.js');
+      for (const [id, file] of moduleFiles())
+        this.emitFile({ type: 'asset', fileName: `${modulesDir}/${id}.js`, source: readFileSync(file) });
     },
     configureServer(server) {
       let cached: Promise<string> | null = null;
@@ -78,10 +89,10 @@ export function runtimePlugin(): Plugin {
           cached.then((js) => res.setHeader('content-type', 'text/javascript').end(js), next);
           return;
         }
-        const match = url.match(/^\/runtime\/radiocarbon-[^/]+\/((?:locales\/[\w@-]+|data\/tz)\.js)$/);
+        const match = url.match(/^\/runtime\/radiocarbon-[^/]+\/(locales\/[\w@-]+|data\/tz)\.js$/);
         if (!match) return next();
-        const file = join(pkgDir, 'dist', match[1]!);
-        if (!existsSync(file)) return void res.writeHead(404).end();
+        const file = moduleFiles().get(match[1]!);
+        if (!file) return void res.writeHead(404).end();
         res.setHeader('content-type', 'text/javascript').end(readFileSync(file));
       });
     },

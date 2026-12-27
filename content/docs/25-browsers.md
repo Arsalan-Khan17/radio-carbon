@@ -33,14 +33,16 @@ Use one entry point throughout an application.
 
 ## Bundle size
 
-These are the project’s [own measurements](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md) for 1.0.0, minified with esbuild and compressed with gzip.
+These are the project’s [own measurements](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/bundle-size.md) for 1.1.0, minified with esbuild and compressed with gzip.
 
 | Import | Size |
 |---|---|
-| `radiocarbon`, with the polyfill | 120.2 KiB |
-| `radiocarbon/native` | 101.3 KiB |
-| One locale, `radiocarbon/locales/fr` | 1.1 KiB |
-| `radiocarbon/data/tz` | 47.7 KiB |
+| `radiocarbon`, with the polyfill | 106.0 KiB |
+| `radiocarbon/native` | 87.2 KiB |
+| One locale, `radiocarbon/locales/fr` | 1.5 KiB |
+| `radiocarbon/data/tz` | 48.0 KiB |
+
+Use 1.1.0 or later with webpack and Next.js: earlier versions failed to build with webpack, and Next.js server components did not find the locale files.
 
 Methods live on the class prototypes, so a bundler cannot remove the ones you do not use.
 

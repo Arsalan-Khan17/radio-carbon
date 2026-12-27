@@ -39,6 +39,6 @@ JavaScript itself forces a few changes. The main one is that PHP properties beco
 
 ## Project status
 
-This documentation describes version 1.0.0, the first stable release. The public API follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. The [known limitations](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/LIMITATIONS.md) are listed in the repository.
+This documentation describes version 1.1.0. The public API follows [semantic versioning](https://semver.org/): breaking changes only in a new major version. The [known limitations](https://github.com/Arsalan-Khan17/radiocarbon/blob/main/docs/LIMITATIONS.md) are listed in the repository.
 
 Radiocarbon is an independent project, not affiliated with Carbon or Laravel. The API design, behaviour and translations are the work of [Brian Nesbitt](https://github.com/briannesbitt), [kylekatarnls](https://github.com/kylekatarnls) and the [Carbon contributors](https://github.com/CarbonPHP/carbon/graphs/contributors). If radiocarbon is useful to you, consider supporting Carbon through [GitHub Sponsors](https://github.com/sponsors/kylekatarnls) or [Open Collective](https://opencollective.com/Carbon#sponsor).

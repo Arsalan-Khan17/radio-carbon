@@ -76,7 +76,7 @@ function loadModule(specifier: string): Promise<string | null> {
     source = fetch(`${modulesUrl}${specifier.slice('radiocarbon/'.length)}.js`).then(async (r) => {
       const text = r.ok ? await r.text() : '';
       // Static hosts may answer unknown paths with an HTML page.
-      return text.startsWith('const k = Symbol.for(') ? text : null;
+      return text && !text.trimStart().startsWith('<') ? text : null;
     });
     source.catch(() => moduleCache.delete(specifier));
     moduleCache.set(specifier, source);

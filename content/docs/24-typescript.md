@@ -43,7 +43,7 @@ Without an annotation, `const d = Carbon.parse(…)` is inferred as `CarbonBase`
 
 ## Per-unit methods
 
-The 530 generated methods, such as `addMonthNoOverflow()`, `addWeekdays()`, `isMonday()`, `isSameDay()`, `floorMinutes()` and `daysUntil()`, are fully typed. They are listed under [per-unit methods](/api/carbon#per-unit-methods). (In the release candidates 1.0.0-rc.1 to rc.3 their declarations were not connected to the entry point; upgrade to 1.0.0 if TypeScript reports `Property 'addMonthNoOverflow' does not exist`.)
+The 530 generated methods, such as `addMonthNoOverflow()`, `addWeekdays()`, `isMonday()`, `isSameDay()`, `floorMinutes()` and `daysUntil()`, are fully typed. They are listed under [per-unit methods](/api/carbon#per-unit-methods). (In the release candidates 1.0.0-rc.1 to rc.3 their declarations were not connected to the entry point; upgrade to the latest version if TypeScript reports `Property 'addMonthNoOverflow' does not exist`.)
 
 ## Typing macros
 
