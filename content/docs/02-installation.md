@@ -9,6 +9,23 @@ npm install radiocarbon
 
 The package needs Node.js 22 or later, or a current browser. Its one runtime dependency is `temporal-polyfill`, used when the runtime has no usable native Temporal.
 
+## Two sizes
+
+| For | Import | Gzipped in a web bundle |
+|---|---|---|
+| Web pages | `radiocarbon/lite` | 8.7 KiB |
+| Servers, and all of Carbon | `radiocarbon` | 106.0 KiB |
+
+```ts title="Lite"
+import { Carbon } from 'radiocarbon/lite';
+```
+
+```ts title="Full"
+import { Carbon } from 'radiocarbon';
+```
+
+One install gives you both. [Lite or full](/docs/lite-or-full) compares them.
+
 ## Importing
 
 The package ships ES modules and CommonJS, with type declarations for both.
@@ -35,6 +52,7 @@ console.log('Temporal engine:', engineName());
 | Import | Contents |
 |---|---|
 | `radiocarbon` | The whole library. Uses native Temporal when it is usable, otherwise the polyfill. |
+| `radiocarbon/lite` | The common date methods for web pages, without Temporal. From version 1.2.0. |
 | `radiocarbon/native` | The same API with no polyfill. Throws on import if the runtime has no usable Temporal. |
 | `radiocarbon/testing` | `travelTo()`, `travelBack()` and `withTestNow()`. |
 | `radiocarbon/locales/*` | One module per locale, for example `radiocarbon/locales/fr`. |

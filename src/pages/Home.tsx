@@ -76,14 +76,15 @@ export function Home() {
           <div>
             <h2 id="install" className="text-3xl font-semibold tracking-[-0.025em]">Install it</h2>
             <p className="mt-4 max-w-[26rem] leading-relaxed text-fg-2">
-              Node.js 22 or later, or a current browser. Types are included. Browsers import the locales they need.
+              One package, two sizes. Web pages import the lite version, 8.7 KiB gzipped. Servers import the full library. Types are included.
             </p>
+            <Link to="/docs/lite-or-full" className="mt-4 mr-6 inline-flex items-center gap-2 font-medium hover:text-accent">Lite or full <ArrowRight size={15} aria-hidden /></Link>
             <Link to="/docs/installation" className="mt-4 inline-flex items-center gap-2 font-medium hover:text-accent">Installation guide <ArrowRight size={15} aria-hidden /></Link>
           </div>
           <div className="min-w-0 space-y-3">
             <CodeBlock lang="sh" code="npm install radiocarbon" />
-            <CodeBlock lang="ts" title="ES modules" code={`import { Carbon, CarbonInterval, CarbonPeriod } from 'radiocarbon';\nimport 'radiocarbon/locales/fr'; // browsers only`} />
-            <CodeBlock lang="js" title="CommonJS" code={`const { Carbon } = require('radiocarbon');`} />
+            <CodeBlock lang="ts" title="Lite, for web pages" code={`import { Carbon } from 'radiocarbon/lite';\nimport 'radiocarbon/locales/fr'; // each language you show`} />
+            <CodeBlock lang="ts" title="Full" code={`import { Carbon, CarbonInterval, CarbonPeriod } from 'radiocarbon';`} />
           </div>
         </div>
       </section>
