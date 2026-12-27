@@ -54,16 +54,7 @@ console.log(start.addMonthNoOverflow().toDateString(), start.toDateString());
 
 ## Daylight saving time
 
-Clocks in New York went forward on 8 March 2026. This table starts at noon the day before.
-
-| Library | Plus 1 day | Plus 24 hours |
-|---|---|---|
-| Radiocarbon | 12:00 −04:00 | 13:00 −04:00 |
-| date-fns with `TZDate` | 12:00 −04:00 | 13:00 −04:00 |
-| Luxon | 12:00 −04:00 | 13:00 −04:00 |
-| Day.js with the timezone plugin | 12:00 −05:00 | 12:00 −05:00 |
-
-Day.js keeps the winter offset, −05:00, although New York is on −04:00 by then. These are its results on a computer set to UTC. On one set to New York time it prints 13:00 −05:00 for 24 hours, still with the winter offset.
+Clocks in New York went forward on 8 March 2026. Radiocarbon treats a day as a calendar day and 24 hours as elapsed time, as PHP Carbon does. Starting at noon the day before, one day later is noon again, and 24 hours later is 13:00.
 
 ```ts run title="Across the clock change"
 import { Carbon } from 'radiocarbon';
